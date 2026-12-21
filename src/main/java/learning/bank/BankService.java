@@ -13,66 +13,42 @@ public final class BankService {
     private int nextTransactionId = 1;
 
     public Account openAccount(String id, String owner) {
-        String key = required(id, "Account ID");
-        if (accounts.containsKey(key)) throw new BankingException("Duplicate account ID.");
-        Account account = new Account(key, required(owner, "Owner"), BigDecimal.ZERO.setScale(2));
-        accounts.put(key, account);
-        return account;
+        // TODO milestone 1: validate, reject duplicates, initialize at 0.00.
+        throw new BankingException("TODO: open account");
     }
 
     public Account account(String id) {
-        Account account = accounts.get(required(id, "Account ID"));
-        if (account == null) throw new BankingException("Account not found.");
-        return account;
+        // TODO milestone 1: resolve existing account, reject missing.
+        throw new BankingException("TODO: account lookup");
     }
 
-    public List<Account> accounts() { return List.copyOf(accounts.values()); }
+    public List<Account> accounts() { throw new BankingException("TODO: list accounts"); }
 
     public Transaction deposit(String accountId, BigDecimal amount) {
-        Account target = account(accountId);
-        BigDecimal value = money(amount);
-        accounts.put(target.id(), target.withBalance(target.balance().add(value)));
-        return record(TransactionType.DEPOSIT, null, target.id(), value);
+        // TODO milestone 2: validate, create new balance, record deposit.
+        throw new BankingException("TODO: deposit");
     }
 
     public Transaction withdraw(String accountId, BigDecimal amount) {
-        Account source = account(accountId);
-        BigDecimal value = money(amount);
-        requireFunds(source, value);
-        accounts.put(source.id(), source.withBalance(source.balance().subtract(value)));
-        return record(TransactionType.WITHDRAWAL, source.id(), null, value);
+        // TODO milestone 2: validate and check funds before debiting.
+        throw new BankingException("TODO: withdraw");
     }
 
     public Transaction transfer(String fromId, String toId, BigDecimal amount) {
-        Account source = account(fromId);
-        Account target = account(toId);
-        if (source.id().equals(target.id())) throw new BankingException("Choose two different accounts.");
-        BigDecimal value = money(amount);
-        requireFunds(source, value);
-
-        // Complete all expected validation and calculate both balances before modifying state.
-        Account debited = source.withBalance(source.balance().subtract(value));
-        Account credited = target.withBalance(target.balance().add(value));
-        accounts.put(debited.id(), debited);
-        accounts.put(credited.id(), credited);
-        return record(TransactionType.TRANSFER, source.id(), target.id(), value);
+        // TODO milestone 3: validate BOTH accounts, amount, funds and different IDs before mutation.
+        throw new BankingException("TODO: transfer");
     }
 
     public List<Transaction> history(String accountId) {
-        String id = account(accountId).id();
-        List<Transaction> result = new ArrayList<>();
-        for (Transaction tx : transactions) {
-            if (id.equals(tx.fromAccount()) || id.equals(tx.toAccount())) result.add(tx);
-        }
-        return List.copyOf(result);
+        // TODO milestone 4: filter by source/destination.
+        throw new BankingException("TODO: history");
     }
 
-    public List<Transaction> allTransactions() { return List.copyOf(transactions); }
+    public List<Transaction> allTransactions() { throw new BankingException("TODO: all transactions"); }
 
     private Transaction record(TransactionType type, String from, String to, BigDecimal amount) {
-        Transaction tx = new Transaction(nextTransactionId++, type, from, to, amount);
-        transactions.add(tx);
-        return tx;
+        // TODO milestone 2: create a unique transaction and append it to the ledger.
+        throw new BankingException("TODO: record transaction");
     }
 
     private static String required(String value, String label) {
